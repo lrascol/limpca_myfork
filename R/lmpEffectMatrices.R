@@ -54,7 +54,7 @@
 #' @import stringr
 #' @importFrom plyr laply aaply
 #' @importFrom lme4 lmer ranef fixef VarCorr
-
+#' @importFrom clubSandwich vcovCR
 lmpEffectMatrices <- function(resLmpModelMatrix, SS = TRUE, contrastList = NA) {
   # Create the variance percentages plots
   # I have create a separate function
@@ -245,7 +245,12 @@ lmpEffectMatrices <- function(resLmpModelMatrix, SS = TRUE, contrastList = NA) {
     }
     
     # Extract variance-covariance matrices of fixed effects
-    varParameters <- lapply(MM_full, stats::vcov)
+    varParameters <- lapply(
+      MM_full,
+      function(mod) {
+        clubSandwich::vcovCR(mod, type = "CR2")
+      }
+    )
     
     # Residuals sd error
     resStdError <- sapply(MM_full, sigma)

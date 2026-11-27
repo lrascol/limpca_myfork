@@ -83,7 +83,7 @@ confidence_ellipse_LimmPCA <- function(
   Pf <- Pf[, seq_len(rf), drop = FALSE] #conserver uniquement les rf premières colonnes
   
   # ============================================================
-  # [3] PROJECTION DES CENTRES
+  # [3] PROJECTION OF CENTERS
   # ============================================================
   
   centers_proj <- t(L) %*% Thetahat %*% Pf
@@ -157,7 +157,7 @@ confidence_ellipse_LimmPCA <- function(
     
     angles <- seq(0, 2 * pi, length.out = npoints)
     
-    unit_circle <- cbind(
+    unit_circle <- cbind( # 1e col = 1e dim, 2e col = 2e dim, chaque ligne represente un point du cercle
       cos(angles),
       sin(angles)
     )
@@ -168,35 +168,53 @@ confidence_ellipse_LimmPCA <- function(
       stop("Une matrice Sigma_z n'est pas semi-definie positive.")
     }
     
-    Lambda = diag(eig$values)  # mettre les valeurs propresdans une matrice diagonale
+    Lambda = diag(eig$values)  
     
     ellipse <- sqrt(scale) *
       unit_circle %*% sqrt(Lambda) %*% t(eig$vectors) +
       matrix(center, nrow = npoints, ncol = 2, byrow = TRUE)
     
-    data.frame(
-      PC1 = ellipse[, 1], #vérifier ordre PC ! 
-      PC2 = ellipse[, 2]
-    )
+    area <- pi * scale * sqrt(prod(eig$values))
+    
+    list(
+      data.frame(
+        PC1 = ellipse[, 1], 
+        PC2 = ellipse[, 2]
+      ),
+      area = area)
   }
   
   ellipses_list <- lapply(1:nrow(centers_proj), function(i) {
     
-    df <- generate_ellipse_points(
+    list_ellipse <- generate_ellipse_points(
       center = centers_proj[i, ],
       Sigma_proj = sigma_z[[i]],
       scale = critical_value,
       npoints = npoints
     )
+    df <- list_ellipse[[1]]
+    area <- list_ellipse[[2]]
     
     df$group <- paste0(effect_name, "_", i)
     
-    df
+    list(
+      df,
+      area = area)
   })
   
-  ellipses_df <- do.call(rbind, ellipses_list) #verifier le résultat ! 
+  ellipses_df <- lapply(1:nrow(centers_proj), function(i) {
+    ellipses_list[[i]][[1]]
+  })
   
+  ellipses_df <- do.call(rbind, ellipses_df)
   
+  area <- lapply(1:nrow(centers_proj), function(i) {
+    ellipses_list[[i]][[2]]
+  })
+  
+  area_df <- data.frame(
+    area = unlist(area)
+  )
   
   # ============================================================
   # [7] ATTRIBUTION DES NIVEAUX DE L'EFFET
@@ -210,8 +228,13 @@ confidence_ellipse_LimmPCA <- function(
     stop("Le nombre de niveaux doit correspondre au nombre de contrastes.")
   }
   
-  ellipses_df[[effect_name]] <- factor( #verifier le resultat ! 
+  ellipses_df[[effect_name]] <- factor(  
     rep(effect_levels, each = npoints),
+    levels = effect_levels
+  )
+  
+  area_df[[effect_name]] <- factor(
+    effect_levels,
     levels = effect_levels
   )
   
@@ -220,7 +243,7 @@ confidence_ellipse_LimmPCA <- function(
   # ============================================================
   
   centers_df <- data.frame(
-    PC1 = centers_proj[, 1], # a verifier que PC1 ! 
+    PC1 = centers_proj[, 1], 
     PC2 = centers_proj[, 2],
     group = paste0(effect_name, "_", seq_len(K))
   )
@@ -243,6 +266,7 @@ confidence_ellipse_LimmPCA <- function(
     ellipses_df = ellipses_df,
     centers_df = centers_df,
     effect_name = effect_name,
-    effect_levels = effect_levels
+    effect_levels = effect_levels,
+    area = area_df
   ))
 }
