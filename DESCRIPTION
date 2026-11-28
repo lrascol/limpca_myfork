@@ -33,7 +33,7 @@ LazyData: FALSE
 VignetteBuilder: knitr
 Imports: ggplot2, stringr, plyr, ggrepel, reshape2, lme4, doFuture, future, lmerTest,
     grDevices, graphics, doParallel, parallel, dplyr, tibble, tidyr, ggsci,
-    tidyverse, methods, stats, SummarizedExperiment, S4Vectors, stringr, purrr
+    tidyverse, methods, stats, SummarizedExperiment, S4Vectors, stringr, purrr, clubSandwich
 Suggests: 
     BiocStyle,
     pander,
