@@ -1,4 +1,4 @@
-Package: limpca
+Package: limpcatest
 Type: Package
 Title: An R package for the linear modeling of high-dimensional designed data based on ASCA/APCA family of methods
 Version: 1.7.0
