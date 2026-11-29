@@ -1,6 +1,3 @@
-#' @export confidence_ellipse_LimmPCA
-#' @importFrom packagename functionname #sert à déclarer les fonctions provenant d'autres packages utilisées dans le code
-
 # Compute confidence ellipses for ASCA-E score plots
 
 
