@@ -27,15 +27,15 @@
 #'    \item{\code{predictedvalues}}{The \emph{nxm} matrix of predicted outcome values.}
 #'    \item{\code{residuals}}{The \emph{nxm} matrix of model residuals.}
 #'    \item{\code{parameters}}{The \emph{pxm} matrix of the fixed estimated parameters.}
-#'    \item{\code{modelMatrixR}{The informative effect random matrix if mixed linear model.}
+#'    \item{\code{modelMatrixR}}{The informative effect random matrix if mixed linear model.}
 #'    \item{\code{modelMatrixByEffectR}}{A list of \emph{R} model matrices for each random effect if mixed linear model.}
-#'    \item{\code{effectsNamesUniqueR}{A character vector with the \emph{R} names of the random model effects, each repeated once if mixed linear model.}
-#'    \item{\code{effectsNamesAllR}{A character vector with the names of the random model effects ordered and repeated as the column names of the random model matrix if mixed linear model.}
-#'    \item{\code{effectMatricesR}{A list of \emph{R} effect matrices for each random model effect if mixed linear model.}
-#'    \item{\code{parametersR}{The matrix of the random estimated parameters if mixed linear model.}
-#'    \item{\code{resStdError}{The estimated standard deviation (sigma) of residuals if mixed linear model.}
-#'    \item{\code{variancesEstimatedR}{The estimated variances of the random effects if mixed linear model.}
-#'    \item{\code{MM_full}{The list of lmerMod object for each response variable if mixed linear model.}
+#'    \item{\code{effectsNamesUniqueR}}{A character vector with the \emph{R} names of the random model effects, each repeated once if mixed linear model.}
+#'    \item{\code{effectsNamesAllR}}{A character vector with the names of the random model effects ordered and repeated as the column names of the random model matrix if mixed linear model.}
+#'    \item{\code{effectMatricesR}}{A list of \emph{R} effect matrices for each random model effect if mixed linear model.}
+#'    \item{\code{parametersR}}{The matrix of the random estimated parameters if mixed linear model.}
+#'    \item{\code{resStdError}}{The estimated standard deviation (sigma) of residuals if mixed linear model.}
+#'    \item{\code{variancesEstimatedR}}{The estimated variances of the random effects if mixed linear model.}
+#'    \item{\code{MM_full}}{The list of lmerMod object for each response variable if mixed linear model.}
 #'    \item{\code{type3SS}}{A vector with the type III sum of squares for each model effect fixed \emph{(If SS = TRUE)}.}
 #'    \item{\code{varComponentsAbs}}{A vector with the absolute variance for each model effect if mixed linear model.}
 #'    \item{\code{variationPercentages}}{A vector with the percentage of variance for each model effect \emph{(If SS = TRUE) or mixed linear model}.}

@@ -68,9 +68,9 @@ If we are in the case of APCA or ASCA-E, all effect matrices are increased by th
 
 For linear mixed model, if the model have structure of one of the three models :
 \describe{
-\item{A mixed ANOVA2 with interaction. This type of model includes a fixed main effect, a random main effect, and a random interaction effect between the factor of the fixed effect and the factor of the random effect ; }
-\item{A hierarchical mixed ANOVA2. This type of model includes a random effect and another hierarchical random effect between the factor of the first higher-level random effect and another random factor at a lower level ; }
-\item{A two-factor mixed longitudinal model. This type of model includes two fixed effects, one being a Time effect, a fixed interaction effect between the two main fixed factors, and a random effect.}
+\item{A mixed ANOVA2 with interaction.}{This type of model includes a fixed main effect, a random main effect, and a random interaction effect between the factor of the fixed effect and the factor of the random effect ; }
+\item{A hierarchical mixed ANOVA2.}{This type of model includes a random effect and another hierarchical random effect between the factor of the first higher-level random effect and another random factor at a lower level ; }
+\item{A two-factor mixed longitudinal model.}{This type of model includes two fixed effects, one being a Time effect, a fixed interaction effect between the two main fixed factors, and a random effect.}
 }
 one of the effect matrix is augmented with other random matrix than residuals matrix and all other effect matrices are augmented with the residuals matrix.
 
